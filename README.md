@@ -1,6 +1,7 @@
-[![PyPI version](https://img.shields.io/pypi/v/nestjs-clean-gen.svg)](https://pypi.org/project/nestjs-clean-gen/)
-[![Python 3.10+](https://img.shields.io/pypi/pyversions/nestjs-clean-gen.svg)](https://pypi.org/project/nestjs-clean-gen/)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![PyPI](https://img.shields.io/pypi/v/nestjs-clean-gen.svg)](https://pypi.org/project/nestjs-clean-gen/)
+[![Python](https://img.shields.io/pypi/pyversions/nestjs-clean-gen.svg)](https://pypi.org/project/nestjs-clean-gen/)
+Nestjs-clean-architecture-crud-modules-generator/actions)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 
 # 🏗️ NestJS Clean Architecture CRUD Generator
 
