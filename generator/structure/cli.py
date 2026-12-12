@@ -4,8 +4,9 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Tuple
 
+from .rendering import default_templates_dir
 from .config_loader import load_config
 from .generator import generate_module
 from .manifest import build_module_entry, upsert_module
@@ -123,8 +124,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--templates",
         type=Path,
-        default=Path("templates"),
-        help="Directory containing the .tpl template files.",
+        default=None,
+        help=(
+            "Directory containing .tpl templates. "
+            "Defaults to the templates bundled with the package."
+        ),
     )
     parser.add_argument(
         "--src",
@@ -181,9 +185,10 @@ def main() -> None:
 
     # Default app.module.ts to <src>/app.module.ts when not provided
     app_module_path = args.app_module or (args.src / "app.module.ts")
+    templates_dir = args.templates or default_templates_dir()
 
-    common: Dict[str, Path | bool] = dict(
-        templates_dir=args.templates,
+    common: Dict[str, Any] = dict(
+        templates_dir=templates_dir,
         src_dir=args.src,
         app_module_path=app_module_path,   
         project_root=args.project_root,

@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nestjs-clean-gen"
-version = "1.0.2"
+version = "1.1.0"
 authors = [
   { name="Maher Ben Abdessalem", email="ba.maher94@gmail.com" },
 ]
 description = "Generate production-grade NestJS Clean Architecture & DDD modules from YAML."
 readme = "README.md"
-license = { file = "LICENSE" }
+license-files = [ "LICENSE" ]
 requires-python = ">=3.10"
 dependencies = [
     "PyYAML>=6.0",
@@ -40,7 +40,11 @@ classifiers = [
 [project.scripts]
 nest-clean-gen = "generator.structure.cli:main"
 
-
+[tool.setuptools]
+include-package-data = true
 
 [tool.setuptools.packages.find]
 include = ["generator*"]
+
+[tool.setuptools.package-data]
+generator = ["templates/**/*.tpl"]
